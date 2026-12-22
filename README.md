@@ -11,7 +11,7 @@ A Node 22 entry for [First to Pass: Longest Palindromic Substring](https://make.
 `main.ts` reads each `<id>.in` in `/input` and writes `<id>.out` to `/output`. `MAKEFUN_INPUT_DIR` and `MAKEFUN_OUTPUT_DIR` override the two directories.
 
 - It works on the file's bytes and splits at LF only. Spaces, punctuation and letter case all count, an empty line answers 0, and nothing after the last LF is a line.
-- Manacher's algorithm finds the answer in time linear in the line's length. The gap between characters is the value 256, which no byte can equal, so a line may hold `^`, `#` or `$` safely.
+- Manacher's algorithm finds the answer in time linear in the line's length. It puts a gap between characters so that odd and even lengths are one case. A gap is only ever compared with another gap, and the ends are checked by index, so there is no marker character that a line could also hold.
 - The two scratch arrays are shared by all lines and grow when a longer line needs them.
 
 It uses only Node's built-in modules.

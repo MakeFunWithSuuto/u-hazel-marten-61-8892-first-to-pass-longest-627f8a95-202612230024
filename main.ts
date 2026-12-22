@@ -8,19 +8,21 @@ const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const LF = 10;
-const GAP = 256; // outside the byte range, so no input character can equal it
 
-// Scratch space shared by every line: the characters sit at odd cells, so the gaps at even cells stay put.
-let cells = new Uint16Array(0);
+// Scratch space shared by every line. Characters sit at odd cells; the even cells are gaps and stay 0.
+let cells = new Uint8Array(0);
 let radius = new Int32Array(0);
 
 function reserve(size: number): void {
   if (size <= cells.length) return;
-  cells = new Uint16Array(2 * size).fill(GAP);
+  cells = new Uint8Array(2 * size);
   radius = new Int32Array(2 * size);
 }
 
-/** Manacher's algorithm over bytes[start, end), with a gap before, between and after the characters. */
+/**
+ * Manacher's algorithm over bytes[start, end), with a gap before, between and after the characters.
+ * Two mirrored cells are both characters or both gaps, so no byte in a line can be mistaken for a gap.
+ */
 function longestPalindrome(bytes: Uint8Array, start: number, end: number): number {
   const size = 2 * (end - start) + 1;
   reserve(size);
